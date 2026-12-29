@@ -28,3 +28,8 @@ A simple static http server and proxy
 ### Configuration options:
 
 - `ssl` - [boolean]: toggles http/https with a self signed certificate
+- `verbose` - [boolean]: run `bin/kservez -v public`, use `--verbose`, or set
+  `"verbose": true` in `.kservezrc` to log completed static and proxy requests.
+  Each line shows the method, path without the query string, and final status
+  (for example, `GET /index.html 200`). By default only the startup banner is
+  printed. Set `--verbose=false` to suppress the banner as well.

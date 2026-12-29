@@ -5,7 +5,7 @@ const https = require("https");
 
 const init = function (config) {
   function log(...args) {
-    if (config.verbose) {
+    if (config.verbose !== false) {
       console.log(...args);
     }
   }
@@ -20,6 +20,15 @@ const init = function (config) {
     server = http
       .createServer(handleRequest(config))
       .listen(Number(config.port));
+  }
+
+  if (config.verbose) {
+    server.prependListener("request", (request, response) => {
+      const path = request.url.split("?", 1)[0];
+      response.once("finish", () => {
+        log(request.method, path, response.statusCode);
+      });
+    });
   }
 
   server.on("listening", function () {

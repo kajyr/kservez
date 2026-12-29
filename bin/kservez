@@ -23,7 +23,6 @@ const defaults = {
   port: 7000,
   publicPath: process.cwd(),
   proxy: [],
-  verbose: true,
   frontendRouting: true, // Does not raise 404, but returns index.html
   ssl: false, // enables https server
 };
@@ -42,7 +41,10 @@ const options = mclip(process.argv, {
       return !(isNaN(port) || port < 0 || port > 65535);
     },
   },
-  verbose: { short: "v", description: "Verbose" },
+  verbose: {
+    short: "v",
+    description: "Log request methods, paths and status codes",
+  },
 });
 
 const conf = {
